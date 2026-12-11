@@ -10,5 +10,6 @@ submission/
 docs/templates/
 docs/screenshots/
 docs/*.xlsx
+docs/
 ERSMS.txt
 ~$*
