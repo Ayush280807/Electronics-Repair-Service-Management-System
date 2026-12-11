@@ -62,7 +62,6 @@ text menu, choose option **13** (reset and load sample data), or run
 | Data | import a CSV (Browse...) with the cleaning report, export to CSV, reset and load sample data |
 
 Wrong input is never saved: the form shows what is wrong and stays open.
-Screenshots are in `docs/screenshots/`.
 
 ## 5. Text menu (`main.py`)
 
@@ -104,9 +103,7 @@ tests/
 docs/
   flowchart.png            program flowchart
   module_diagram.png       system / module diagram
-  screenshots/             screenshots of the graphical window
   STUDY_GUIDE.md           explanation of every part (for viva preparation)
-  ERSMS_Test_Plan.xlsx     software test plan with actual results
 output/                    generated: invoices, CSV exports, charts
 ```
 

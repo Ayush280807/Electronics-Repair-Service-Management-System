@@ -2,9 +2,13 @@ __pycache__/
 *.pyc
 data/ersms.db
 .venv/
+.vscode/
+output/
 
 # submission documents and course templates (not part of the source code)
 submission/
 docs/templates/
+docs/screenshots/
+docs/*.xlsx
 ERSMS.txt
 ~$*
