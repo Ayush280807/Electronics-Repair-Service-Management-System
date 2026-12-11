@@ -1,0 +1,5 @@
+# Python 3.10 or newer (developed and tested on Python 3.14.7)
+numpy>=1.24          # tested with 2.5.5  - vectors, matrices, statistics
+matplotlib>=3.7      # tested with 3.11.2 - charts and diagrams
+openpyxl>=3.1        # tested with 3.1.5  - only for tests/make_test_plan.py (Excel test plan)
+# Built into Python (no install needed): sqlite3, csv, datetime, heapq, re, unittest, argparse

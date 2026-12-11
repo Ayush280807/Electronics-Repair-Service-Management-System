@@ -1,0 +1,25 @@
+============================================================
+             ELECTRONICS REPAIR SERVICE CENTRE              
+                        TAX INVOICE                         
+============================================================
+Job      : JOB0087        Status: Delivered
+Customer : Demo Customer  (9876543210)
+Device   : Laptop - Dell Inspiron 15
+Problem  : Screen flickering and no display
+Priority : Urgent   Warranty: No
+------------------------------------------------------------
+Item                            Qty       Rate        Amount
+------------------------------------------------------------
+Diagnosis fee                     1     199.00        199.00
+LCD panel 15.6 inch               1    4200.00       4200.00
+Display cable                     1     650.00        650.00
+Labour (hours)                  2.5     450.00       1125.00
+------------------------------------------------------------
+                                      Subtotal       6174.00
+                              Urgent surcharge       1234.80
+                                      Discount       -370.44
+                                Taxable amount       7038.36
+                                    GST @ 18 %       1266.90
+============================================================
+                             GRAND TOTAL (Rs.)       8305.26
+============================================================

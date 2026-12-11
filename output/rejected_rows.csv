@@ -1,0 +1,10 @@
+line,job_ref,reason
+88,BAD001,Phone number must have 10 digits (got 5).
+89,BAD002,Date cannot be in the future.
+90,BAD003,delivered_date is before received_date
+91,BAD004,labour_hours must be between 0 and 40.
+92,BAD005,"Choose one of: Mobile, Laptop, Tablet, Television, Desktop, Printer"
+93,BAD006,Issue must have at least 3 characters.
+94,BAD007,discount_percent must be between 0 and 30.
+95,BAD008,Date must look like 2026-12-11 or 11/12/2026.
+96,HJ0006,duplicate job_ref in file

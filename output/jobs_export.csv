@@ -1,0 +1,88 @@
+job_ref,customer_name,customer_phone,device_type,brand,model,issue,priority,status,technician_name,received_date,expected_date,delivered_date,labour_hours,total_amount
+HJ0001,Kavya Dutta,8503784951,Mobile,Vivo,M16,Water damage,Normal,Delivered,Rahul Das,2026-06-02,2026-06-04,2026-06-06,2.0,6960.82
+HJ0002,Kunal Paul,7279264515,Desktop,Assembled,M76,"Slow, needs SSD upgrade",Normal,Delivered,Priya Sen,2026-06-05,2026-06-09,2026-06-14,2.0,1119.88
+HJ0003,Tanya Paul,6571164941,Laptop,Lenovo,M77,Hinge broken,Normal,Cancelled,Priya Sen,2026-06-09,2026-06-13,,0.0,
+HJ0004,Debjit Mondal,7802582201,Television,Assembled,M37,"Slow, needs SSD upgrade",Low,Delivered,Priya Sen,2026-06-09,2026-06-16,2026-06-15,4.0,4740.71
+HJ0005,Nikhil Bose,9652373556,Television,Lg,M87,Lines on display,Normal,Delivered,Arjun Roy,2026-06-11,2026-06-17,2026-06-18,2.5,7419.9
+HJ0006,Debjit Paul,7978753477,Television,Lg,M44,Power board failure,Normal,Delivered,Arjun Roy,2026-06-16,2026-06-22,2026-06-27,4.0,3137.62
+HJ0007,Sahil Sharma,9714751362,Mobile,Apple,M75,Charging port loose,Normal,Delivered,Sneha Ghosh,2026-06-16,2026-06-18,2026-06-19,2.5,4777.82
+HJ0008,Debjit Mondal,9978809320,Desktop,Dell,M55,"Slow, needs SSD upgrade",Normal,Delivered,Priya Sen,2026-06-21,2026-06-24,2026-06-26,2.0,4471.02
+HJ0009,Sahil Sharma,9973091141,Mobile,Apple,M94,Water damage,Normal,Delivered,Rahul Das,2026-06-27,2026-06-30,2026-07-02,4.0,3350.02
+HJ0010,Meera Chatterjee,9164252477,Television,Sony,M37,Lines on display,Normal,Cancelled,Imran Ali,2026-07-06,2026-07-11,,0.0,
+HJ0011,Debjit Mondal,9978809320,Mobile,Vivo,M28,Charging port loose,Normal,Delivered,Rahul Das,2026-07-07,2026-07-09,2026-07-09,1.0,5249.82
+HJ0012,Ananya Verma,7141621052,Mobile,Apple,M81,Battery drains fast,Normal,Delivered,Rahul Das,2026-07-12,2026-07-14,2026-07-16,2.0,942.82
+HJ0013,Shreya Mondal,6129110285,Mobile,Brother,M69,Faded printing,Normal,Delivered,Arjun Roy,2026-07-12,2026-07-14,2026-07-20,1.5,1698.14
+HJ0014,Ananya Mondal,8996775003,Laptop,Acer,M23,Will not boot,Normal,Delivered,Sneha Ghosh,2026-07-14,2026-07-18,2026-07-20,0.5,1892.72
+HJ0015,Kavya Dutta,8503784951,Television,Sony,M31,Power board failure,Normal,Delivered,Imran Ali,2026-07-14,2026-07-20,2026-07-19,0.5,3963.62
+HJ0016,Vikram Banerjee,9536455681,Mobile,Xiaomi,M70,Battery drains fast,Normal,Delivered,Rahul Das,2026-07-15,2026-07-17,2026-07-17,1.5,5712.5
+HJ0017,Shreya Mondal,6129110285,Mobile,Oneplus,M34,Cracked screen,Normal,Delivered,Rahul Das,2026-07-18,2026-07-21,2026-07-26,1.0,1164.72
+HJ0018,Debjit Banerjee,7949066882,Tablet,Apple,M76,Battery swelling,Normal,Delivered,Sneha Ghosh,2026-07-24,2026-07-28,2026-07-28,2.0,1792.42
+HJ0019,Aarav Chatterjee,9158464506,Mobile,Apple,M85,Cracked screen,Urgent,Delivered,Sneha Ghosh,2026-07-28,2026-07-29,2026-08-03,0.5,8177.47
+HJ0020,Shreya Mondal,6129110285,Laptop,Hp,M77,Overheating,Normal,Delivered,Sneha Ghosh,2026-07-28,2026-08-01,2026-08-04,1.0,883.82
+HJ0021,Amit Verma,8414659085,Mobile,Vivo,M90,Cracked screen,Normal,Cancelled,Sneha Ghosh,2026-08-02,2026-08-04,,0.0,
+HJ0022,Shreya Paul,6288375555,Printer,Epson,M21,Paper jam,Urgent,Cancelled,Arjun Roy,2026-08-03,2026-08-05,,0.0,
+HJ0023,Amit Paul,6860320807,Tablet,Lenovo,M91,Cracked screen,Normal,Delivered,Rahul Das,2026-08-06,2026-08-10,2026-08-12,0.5,397.19
+HJ0024,Ishita Paul,8008754751,Tablet,Samsung,M81,Touch not responding,Normal,Delivered,Sneha Ghosh,2026-08-07,2026-08-11,2026-08-14,0.5,1391.22
+HJ0025,Meera Singh,8845263097,Laptop,Unknown,M21,Screen flickering,Normal,Delivered,Priya Sen,2026-08-09,2026-08-13,2026-08-17,3.0,5786.84
+HJ0026,Sayani Saha,8284352814,Laptop,Lenovo,M32,Will not boot,Normal,Delivered,Priya Sen,2026-08-12,2026-08-17,2026-08-20,2.0,9121.52
+HJ0027,Debjit Paul,7978753477,Laptop,Asus,M95,Hinge broken,Low,Cancelled,Sneha Ghosh,2026-08-18,2026-08-24,,0.0,
+HJ0028,Kunal Mondal,7194893949,Mobile,Xiaomi,M78,Cracked screen,Low,Delivered,Rahul Das,2026-08-21,2026-08-25,2026-08-25,1.0,3479.82
+HJ0029,Pooja Singh,7017568205,Printer,Hp,M18,Paper jam,Urgent,Delivered,Imran Ali,2026-08-23,2026-08-25,2026-08-24,0.0,1989.55
+HJ0030,Riya Gupta,6845850037,Mobile,Oneplus,M85,Cracked screen,Normal,Delivered,Rahul Das,2026-08-23,2026-08-25,2026-08-28,2.0,6912.56
+HJ0031,Kunal Bose,8196898210,Mobile,Oneplus,M89,Water damage,Normal,Delivered,Sneha Ghosh,2026-08-26,2026-08-28,2026-08-30,4.0,4990.22
+HJ0032,Ananya Gupta,9258771884,Laptop,Lenovo,M31,Screen flickering,Urgent,Delivered,Priya Sen,2026-08-27,2026-08-29,2026-08-30,3.0,9400.82
+HJ0033,Vikram Dutta,9443256885,Printer,Canon,M65,Not detected by computer,Normal,Delivered,Imran Ali,2026-09-05,2026-09-09,2026-09-09,2.5,1314.52
+HJ0034,Amit Verma,8414659085,Laptop,Lenovo,M48,Battery swelling,Urgent,Delivered,Sneha Ghosh,2026-09-07,2026-09-09,2026-09-12,2.5,2641.97
+HJ0035,Vikram Dutta,9443256885,Mobile,Xiaomi,M59,Speaker not working,Normal,Delivered,Sneha Ghosh,2026-09-08,2026-09-10,2026-09-14,2.5,5648.72
+HJ0036,Shreya Paul,8579906593,Mobile,Xiaomi,M13,Cracked screen,Normal,Delivered,Sneha Ghosh,2026-09-10,2026-09-12,2026-09-14,4.0,1650.82
+HJ0037,Shreya Sharma,6079819331,Mobile,Oneplus,M75,Battery drains fast,Normal,Cancelled,Rahul Das,2026-09-11,2026-09-14,,0.0,
+HJ0038,Sahil Mondal,7653845355,Laptop,Asus,M40,Overheating,Low,Delivered,Priya Sen,2026-09-13,2026-09-18,2026-09-17,2.5,3875.24
+HJ0039,Nikhil Verma,6588139986,Mobile,Vivo,M72,Charging port loose,Low,Delivered,Rahul Das,2026-09-13,2026-09-16,2026-09-16,3.0,3373.62
+HJ0040,Aarav Sharma,9488766344,Tablet,Apple,M12,Cracked screen,Low,Delivered,Rahul Das,2026-09-18,2026-09-23,2026-09-27,2.5,1267.32
+HJ0041,Debjit Chatterjee,9987168976,Laptop,Lenovo,M79,Hinge broken,Normal,Delivered,Priya Sen,2026-09-18,2026-09-23,2026-09-27,1.0,1296.82
+HJ0042,Kavya Chatterjee,6967273177,Mobile,Apple,M56,Cracked screen,Normal,Delivered,Rahul Das,2026-09-18,2026-09-21,2026-09-24,4.0,4069.82
+HJ0043,Debjit Mondal,7802582201,Laptop,Hp,M87,Hinge broken,Low,Delivered,Sneha Ghosh,2026-09-18,2026-09-24,2026-09-25,4.0,2240.88
+HJ0044,Shreya Paul,8579906593,Mobile,Vivo,M66,Battery drains fast,Normal,Delivered,Rahul Das,2026-09-20,2026-09-22,2026-09-25,4.0,6972.62
+HJ0045,Riya Gupta,6845850037,Laptop,Lenovo,M91,Screen flickering,Normal,Delivered,Sneha Ghosh,2026-09-20,2026-09-24,2026-09-28,2.5,10788.5
+HJ0046,Kavya Saha,8600130411,Tablet,Lenovo,M51,Cracked screen,Normal,Delivered,Sneha Ghosh,2026-09-21,2026-09-24,2026-09-29,4.0,5261.62
+HJ0047,Pooja Chatterjee,6265844093,Laptop,Asus,M48,Overheating,Low,Delivered,Sneha Ghosh,2026-10-01,2026-10-07,2026-10-09,1.5,2789.52
+HJ0048,Debjit Bose,7984162294,Mobile,Samsung,M96,Speaker not working,Low,Delivered,Sneha Ghosh,2026-10-01,2026-10-05,2026-10-05,2.5,1063.83
+HJ0049,Debjit Mondal,7802582201,Laptop,Acer,M59,Screen flickering,Normal,Delivered,Priya Sen,2026-10-09,2026-10-14,2026-10-16,0.5,8064.12
+HJ0050,Kunal Bose,8196898210,Mobile,Samsung,M63,Charging port loose,Normal,Delivered,Rahul Das,2026-10-12,2026-10-14,2026-10-16,3.0,3078.62
+HJ0051,Debjit Mondal,7802582201,Laptop,Oneplus,M91,Battery drains fast,Urgent,Delivered,Sneha Ghosh,2026-10-12,2026-10-14,2026-10-17,2.5,5952.86
+HJ0052,Meera Verma,6283822264,Television,Lg,M51,Lines on display,Normal,Delivered,Arjun Roy,2026-10-12,2026-10-17,2026-10-18,2.5,7038.76
+HJ0053,Vikram Dutta,9443256885,Television,Sony,M45,Lines on display,Normal,Delivered,Imran Ali,2026-10-12,2026-10-17,2026-10-20,0.5,4589.02
+HJ0054,Neha Mondal,7298369579,Mobile,Apple,M29,Battery drains fast,Low,Delivered,Rahul Das,2026-10-13,2026-10-16,2026-10-19,2.5,2984.22
+HJ0055,Sourav Banerjee,9188357951,Laptop,Acer,M27,Hinge broken,Low,Delivered,Priya Sen,2026-10-13,2026-10-19,2026-10-19,1.5,9244.12
+HJ0056,Kavya Dutta,8503784951,Printer,Canon,M45,Faded printing,Urgent,Cancelled,Imran Ali,2026-10-14,2026-10-16,,0.0,
+HJ0057,Vikram Banerjee,9536455681,Tablet,Samsung,M25,Battery swelling,Urgent,Delivered,Rahul Das,2026-10-16,2026-10-19,2026-10-23,3.0,1768.58
+HJ0058,Pooja Dutta,7801253739,Printer,Epson,M65,Paper jam,Normal,Delivered,Arjun Roy,2026-10-24,2026-10-28,2026-10-28,3.0,1119.82
+HJ0059,Neha Mukherjee,6515438299,Desktop,Hp,M76,Random restarts,Normal,Delivered,Imran Ali,2026-10-25,2026-10-28,2026-10-30,1.5,4860.42
+HJ0060,Sahil Mondal,7653845355,Television,Sony,M90,Power board failure,Normal,Delivered,Imran Ali,2026-10-26,2026-10-31,2026-11-05,3.0,6654.02
+HJ0061,Neha Paul,8520599728,Desktop,Hp,M69,SMPS failure,Normal,Delivered,Priya Sen,2026-10-26,2026-10-29,2026-10-31,4.0,5568.42
+HJ0062,Tanya Mondal,9283601610,Mobile,Apple,M60,Battery drains fast,Normal,Delivered,Sneha Ghosh,2026-11-02,2026-11-04,2026-11-09,2.5,1733.42
+HJ0063,Vikram Dutta,9443256885,Desktop,Hp,M58,"Slow, needs SSD upgrade",Normal,Delivered,Priya Sen,2026-11-04,2026-11-07,2026-11-09,2.0,4081.62
+HJ0064,Pooja Chatterjee,6265844093,Desktop,Assembled,M21,No display,Normal,Delivered,Imran Ali,2026-11-04,2026-11-07,2026-11-10,3.0,3928.22
+HJ0065,Shreya Sharma,6079819331,Television,Tcl,M15,Power board failure,Low,Delivered,Imran Ali,2026-11-04,2026-11-11,2026-11-10,2.5,1414.82
+HJ0066,Kunal Paul,7279264515,Desktop,Hp,M77,Random restarts,Urgent,Delivered,Priya Sen,2026-11-05,2026-11-07,2026-11-06,2.0,7786.58
+HJ0067,Shreya Paul,8579906593,Television,Lg,M43,Power board failure,Low,Delivered,Imran Ali,2026-11-09,2026-11-16,2026-11-19,1.0,8978.62
+HJ0068,Meera Verma,6283822264,Mobile,Vivo,M26,Charging port loose,Urgent,Delivered,Rahul Das,2026-11-12,2026-11-13,2026-11-15,4.0,9314.59
+HJ0069,Kavya Saha,8600130411,Desktop,Dell,M17,SMPS failure,Low,Delivered,Priya Sen,2026-11-13,2026-11-18,2026-11-18,0.5,3620.36
+HJ0070,Vikram Banerjee,9536455681,Printer,Canon,M86,Paper jam,Normal,Delivered,Arjun Roy,2026-11-16,2026-11-19,2026-11-22,0.5,665.52
+HJ0071,Tanya Mondal,9283601610,Laptop,Asus,M61,Screen flickering,Low,Delivered,Priya Sen,2026-11-16,2026-11-21,2026-11-22,2.0,6243.5
+HJ0072,Meera Chatterjee,9164252477,Desktop,Dell,M90,No display,Normal,Delivered,Imran Ali,2026-11-20,2026-11-24,2026-11-24,0.5,3774.82
+HJ0073,Nikhil Verma,6588139986,Mobile,Xiaomi,M32,Speaker not working,Normal,Delivered,Sneha Ghosh,2026-11-21,2026-11-24,2026-11-23,2.0,942.82
+HJ0074,Vikram Banerjee,9536455681,Mobile,Oneplus,M12,Charging port loose,Low,Delivered,Sneha Ghosh,2026-11-21,2026-11-25,2026-11-23,1.0,1489.81
+HJ0075,Pooja Chatterjee,6265844093,Television,Tcl,M17,Lines on display,Normal,Delivered,Arjun Roy,2026-11-22,2026-11-27,2026-11-28,3.0,6795.62
+HJ0076,Sourav Banerjee,9188357951,Printer,Epson,M72,Paper jam,Urgent,Delivered,Arjun Roy,2026-11-23,2026-11-25,2026-11-28,1.0,603.99
+HJ0077,Meera Mondal,8069256663,Tablet,Samsung,M73,Battery swelling,Urgent,Delivered,Rahul Das,2026-11-28,2026-12-01,2026-12-01,1.0,5039.54
+HJ0078,Riya Gupta,6845850037,Television,Tcl,M35,Power board failure,Low,Repairing,Imran Ali,2026-11-28,2026-12-05,,0.0,
+HJ0079,Pooja Dutta,7801253739,Mobile,Vivo,M13,Speaker not working,Urgent,Ready,Rahul Das,2026-12-02,2026-12-03,,2.5,1343.78
+HJ0080,Shreya Sharma,6079819331,Television,Samsung,M29,Lines on display,Low,Diagnosing,Arjun Roy,2026-12-02,2026-12-09,,0.0,
+HJ0081,Meera Verma,6283822264,Mobile,Oneplus,M98,Cracked screen,Low,Diagnosing,Sneha Ghosh,2026-12-03,2026-12-07,,0.0,
+HJ0082,Sourav Banerjee,9188357951,Television,Sony,M58,"No picture, sound works",Normal,Repairing,Imran Ali,2026-12-03,2026-12-09,,0.0,
+HJ0083,Neha Mukherjee,6515438299,Desktop,Hp,M78,SMPS failure,Low,Delivered,Priya Sen,2026-12-05,2026-12-10,2026-12-10,0.5,1119.82
+HJ0084,Tanya Mondal,9283601610,Desktop,Dell,M59,"Slow, needs SSD upgrade",Normal,Repairing,Priya Sen,2026-12-07,2026-12-10,,0.0,
+HJ0085,Aarav Chatterjee,9158464506,Desktop,Hp,M98,SMPS failure,Normal,Ready,Priya Sen,2026-12-08,2026-12-11,,1.0,5674.62
+HJ0086,Debjit Paul,7978753477,Tablet,Samsung,M61,Touch not responding,Low,Ready,Rahul Das,2026-12-09,2026-12-14,,1.0,2352.98
+JOB0087,Demo Customer,9876543210,Laptop,Dell,Inspiron 15,Screen flickering and no display,Urgent,Delivered,Sneha Ghosh,2026-12-11,2026-12-14,2026-12-11,2.5,8305.26

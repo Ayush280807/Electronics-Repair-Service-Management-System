@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+data/ersms.db
+.venv/
+
+# submission documents and course templates (not part of the source code)
+submission/
+docs/templates/
+ERSMS.txt
+~$*
