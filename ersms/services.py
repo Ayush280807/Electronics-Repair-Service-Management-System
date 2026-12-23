@@ -126,6 +126,15 @@ def save_invoice(conn, job_id, folder=config.OUTPUT_DIR):
     """Write the invoice to output/invoice_JOBxxxx.txt. Returns (path, lines)."""
     job, parts, bill = bill_for_job(conn, job_id)
     lines = billing.invoice_text(job, parts, bill)
+    billed = job["total_amount"]
+    if (job["status"] in ("Ready", "Delivered") and billed is not None
+            and abs(billed - bill["grand_total"]) >= 0.01):
+        # A rate in config.py was changed after this job was finished
+        lines += [f"{'AMOUNT ALREADY BILLED (Rs.)':>46}{billed:>14.2f}",
+                  "Note: rates have changed since this job was finished.",
+                  "The lines above use today's rates. The amount already",
+                  "billed is the one counted in the revenue.",
+                  "=" * 60]
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, f"invoice_{job['job_ref']}.txt")
     with open(path, "w", encoding="utf-8") as f:
@@ -144,6 +153,9 @@ def import_jobs_from_csv(conn, csv_path, today=None, rejected_path=None):
 
     rows_read = len(clean_rows) + len(rejected)
 
+    skills = {t["technician_id"]: [s.strip() for s in t["skills"].split(",")]
+              for t in database.list_technicians(conn, active_only=False)}
+
     imported = 0
     for row in clean_rows:
         if row["job_ref"] and database.find_job(conn, row["job_ref"]):
@@ -153,6 +165,16 @@ def import_jobs_from_csv(conn, csv_path, today=None, rejected_path=None):
         customer_id = get_or_create_customer(
             conn, row["customer_name"], row["phone"], None,
             today=data_io.to_date(row["received_date"]))
+        # A finished job keeps the technician who really did it. Unfinished work
+        # needs one who exists and can repair the device; otherwise
+        # register_job() chooses one, and the change is counted in the report.
+        tech_id = row["technician_id"]
+        if tech_id is not None and (tech_id not in skills or (
+                row["status"] in ("Received", "Diagnosing", "Repairing")
+                and row["device_type"] not in skills[tech_id])):
+            row["technician_id"] = None
+            key = "technician_id (unknown or without the skill)"
+            filled[key] = filled.get(key, 0) + 1
         job_id, _, _ = register_job(
             conn, customer_id, row["device_type"], row["brand"], row["model"],
             row["issue"], row["priority"], row["under_warranty"],

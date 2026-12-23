@@ -124,7 +124,7 @@ def invalid_rows(rows):
     bad = []
     for ref, change in [
         ("BAD001", {"phone": "12345"}),                               # too short
-        ("BAD002", {"received_date": "2027-01-15", "status": "Received",
+        ("BAD002", {"received_date": "2099-01-15", "status": "Received",
                     "delivered_date": ""}),                           # future date
         ("BAD003", {"status": "Delivered", "received_date": "2026-11-20",
                     "delivered_date": "2026-11-10"}),                 # delivered before received

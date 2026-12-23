@@ -40,10 +40,10 @@ Both use the same modules and the same database.
 | `py main.py` | Starts the interactive text menu |
 | `py main.py --demo` | Resets the database, imports the sample data and runs every main feature automatically |
 | `py main.py --reset` | Starts the menu with an empty database |
-| `py -m unittest -v` | Runs the 24 automated tests |
-| `py tests/make_test_plan.py` | Runs the 27 test-plan cases and writes `docs/ERSMS_Test_Plan.xlsx` |
+| `py -m unittest -v` | Runs the 30 automated tests (24 original + 6 for later fixes) |
+| `py tests/make_test_plan.py` | Runs the 20 test-plan cases and writes `docs/Test_Plan.xlsx` |
 | `py data/generate_sample_data.py` | Re-creates `data/sample_jobs.csv` (fixed seed, same file every time) |
-| `py docs/make_diagrams.py` | Re-draws the flowchart and module diagram |
+| `py docs/make_diagrams.py` | Re-draws the flowchart, module diagram and ER diagram |
 
 On Linux or macOS use `python3` instead of `py`.
 
@@ -59,7 +59,7 @@ text menu, choose option **13** (reset and load sample data), or run
 | Repair Jobs | list jobs (newest first, coloured by status), filter by status, search; **New job**, **Details**, **Update status**, **Add part**, **Labour / discount**, **Invoice** |
 | Customers | add a customer, live search; double-click a customer to see their jobs |
 | Work Queue | technician workload and the priority work queue (overdue jobs in red) |
-| Data | import a CSV (Browse...) with the cleaning report, export to CSV, reset and load sample data |
+| Data | import a CSV (Browse...) with the cleaning report, export to CSV (the exported file can be imported again), reset and load sample data |
 
 Wrong input is never saved: the form shows what is wrong and stays open.
 
@@ -99,10 +99,13 @@ data/
   generate_sample_data.py  creates sample_jobs.csv
 tests/
   test_ersms.py            24 unit tests (normal, invalid, boundary)
-  make_test_plan.py        test plan runner -> docs/ERSMS_Test_Plan.xlsx
+  test_fixes.py            6 tests, one for each later fix
+  make_test_plan.py        test plan runner -> docs/Test_Plan.xlsx
 docs/
   flowchart.png            program flowchart
   module_diagram.png       system / module diagram
+  er_diagram.png           database ER diagram
+  Test_Plan.xlsx           software test plan with actual results
   STUDY_GUIDE.md           explanation of every part (for viva preparation)
 output/                    generated: invoices, CSV exports, charts
 ```
@@ -131,11 +134,16 @@ output/                    generated: invoices, CSV exports, charts
 It also creates four charts in `output/`, plus `output/invoice_JOB0087.txt`,
 `output/jobs_export.csv` and `output/rejected_rows.csv`.
 
-The technician name and expected date for JOB0087 depend on the day you run
-the demo, because a new job uses today's date.
+The demo job always has the date 2026-12-11 (`DEMO_DATE` in `main.py`), so
+these results are the same on any day. Only the "days waiting" and score
+columns of the work queue depend on today's date.
 
 ## 8. Changing parameters
 
 All rates and limits are in `ersms/config.py`. For example, change
-`GST_RATE = 0.18` to `0.12` and run `py main.py --demo` (or reopen `py gui.py`)
-again: every bill and the total revenue change.
+`GST_RATE = 0.18` to `0.12` and run `py main.py --demo` again: every bill and
+the total revenue change.
+
+If you only reopen `py gui.py`, new and open jobs use the new rate. Jobs that
+were already finished keep the amount that was billed, so the revenue does not
+change; their invoice shows the new calculation and the amount already billed.

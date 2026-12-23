@@ -19,6 +19,11 @@ from ersms import (analytics, config, data_io, database, display, scheduler,
                    services, validation)
 
 
+# The demo job always gets this date, so the demo prints the same results
+# (technician, ready date, trend) on whatever day it is run.
+DEMO_DATE = date(2026, 12, 11)
+
+
 class Cancelled(Exception):
     """Raised when the user types 'q' to go back to the main menu."""
 
@@ -254,7 +259,8 @@ def print_import_summary(summary, rejected_path):
 def menu_export(conn):
     display.heading("EXPORT JOBS TO CSV")
     path = os.path.join(config.OUTPUT_DIR, "jobs_export.csv")
-    n = data_io.export_jobs(database.list_jobs(conn), path)
+    n = data_io.export_jobs(database.list_jobs(conn), path,
+                            database.all_parts_totals(conn))
     print(f"  {n} jobs written to {path}")
 
 
@@ -369,10 +375,11 @@ def run_demo(conn):
     load_sample_data(conn)
 
     display.heading("DEMO 2: register a new job for a new customer")
-    customer_id = services.get_or_create_customer(conn, "Demo Customer", "9876543210")
+    customer_id = services.get_or_create_customer(conn, "Demo Customer", "9876543210",
+                                                  today=DEMO_DATE)
     job_id, tech, expected = services.register_job(
         conn, customer_id, "Laptop", "Dell", "Inspiron 15",
-        "Screen flickering and no display", "Urgent", False)
+        "Screen flickering and no display", "Urgent", False, today=DEMO_DATE)
     job = database.get_job(conn, job_id)
     print(f"  {job['job_ref']} -> technician {tech['name'] if tech else 'none'}, "
           f"expected {expected}")
@@ -382,7 +389,7 @@ def run_demo(conn):
     services.add_part_to_job(conn, job_id, "Display cable", 1, 650)
     services.set_labour_and_discount(conn, job_id, 2.5, 5)
     for status in ("Diagnosing", "Repairing", "Ready", "Delivered"):
-        services.change_status(conn, job_id, status)
+        services.change_status(conn, job_id, status, today=DEMO_DATE)
         print(f"  status -> {status}")
     try:
         services.change_status(conn, job_id, "Repairing")

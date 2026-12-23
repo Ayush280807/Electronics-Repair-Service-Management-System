@@ -2,6 +2,8 @@
 make_test_plan.py - Runs the Software Test Plan and writes the results into
 the course template:  docs/templates/Test_Plan_Template.xlsx
                   ->  docs/Test_Plan.xlsx
+The template is not on GitHub. Without it, the existing docs/Test_Plan.xlsx
+(same layout) is filled again.
 
 Every "Actual Output" cell comes from really running the program code, so the
 test plan always matches the current program. Each case is linked to a
@@ -230,13 +232,14 @@ def check(actual, expected, tolerance):
 
 
 def main():
-    wb = load_workbook(TEMPLATE)
+    wb = load_workbook(TEMPLATE if os.path.exists(TEMPLATE) else OUT)
     ws = wb["Test Plan"]
     ws["A2"] = PROJECT["course"]
     ws["C4"] = PROJECT["title"]
     ws["I4"] = PROJECT["student"]
     ws["C5"] = PROJECT["roll"]
-    ws["I5"] = PROJECT["group"]
+    if PROJECT["group"]:                # otherwise keep what is typed in the file
+        ws["I5"] = PROJECT["group"]
     ws["C6"] = PROJECT["version"]
     ws["I6"] = TODAY.strftime("%d/%m/%Y")
 

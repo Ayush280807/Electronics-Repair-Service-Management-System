@@ -682,7 +682,8 @@ class DataTab(ttk.Frame):
 
     def export_csv(self):
         path = os.path.join(config.OUTPUT_DIR, "jobs_export.csv")
-        n = data_io.export_jobs(database.list_jobs(self.app.conn), path)
+        n = data_io.export_jobs(database.list_jobs(self.app.conn), path,
+                                database.all_parts_totals(self.app.conn))
         self.app.set_status(f"{n} jobs exported to {path}")
         messagebox.showinfo("Export finished", f"{n} jobs written to:\n{path}")
 

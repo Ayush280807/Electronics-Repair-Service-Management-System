@@ -148,6 +148,10 @@ delivered before received, negative hours, unknown device, missing issue,
 discount 50 %, 31 February, duplicate). Rejected rows are written to
 `output/rejected_rows.csv`.
 
+`export_jobs` writes all jobs to a CSV file that can be imported again as a
+backup. The totals stay the same, but a job's parts come back as one line, and
+e-mails and the status history are not in the file.
+
 ### 2.7 `ersms/services.py`: complete operations
 Joins everything together. Examples:
 * `register_job`: checks the customer exists -> `assign_technician` ->
@@ -158,7 +162,11 @@ Joins everything together. Examples:
 * `add_part_to_job` refuses changes once a job is Ready/Delivered/Cancelled,
   so a final bill cannot be altered.
 * `import_jobs_from_csv`: cleaning + saving + refusing job_refs already in
-  the database (importing the same file twice adds nothing).
+  the database (importing the same file twice adds nothing). An **unfinished** job
+  whose technician does not exist or lacks the skill gets a new technician
+  automatically; a finished job keeps the technician who did it.
+* `save_invoice`: if a rate in `config.py` was changed after a job was
+  finished, the invoice also shows the amount already billed.
 
 ### 2.8 `ersms/analytics.py`: statistics and charts
 * **Count matrix** `status_matrix[device, status]` (6x6 NumPy array).
@@ -251,7 +259,7 @@ for every form.
 | User interface | Tkinter window (`gui.py`) and text menu (`main.py`) |
 | Interpretation of results | `analytics.interpret` |
 | Comments / reusable code | docstrings in every function; `services` reused by menu and import |
-| Testing (normal/invalid/boundary) | `tests/test_ersms.py` (24) and `tests/make_test_plan.py` (27) |
+| Testing (normal/invalid/boundary) | `tests/test_ersms.py` (24) + `tests/test_fixes.py` (6) and `tests/make_test_plan.py` (20) |
 | Reproducible execution | `requirements.txt`, README, fixed random seed, `--demo` |
 
 ---
@@ -296,22 +304,24 @@ honestly: no public dataset exists for a local repair shop.
 
 ## 5. Functional requirements (for your SRS)
 
-FR1 add/search customers · FR2 register job with validation ·
-FR3 automatic technician assignment · FR4 ready-date estimate ·
-FR5 workflow-controlled status updates with history · FR6 parts, labour,
-discount entry · FR7 bill and invoice with GST · FR8 work queue by priority
-score · FR9 CSV import with cleaning and a rejection report · FR10 CSV export ·
-FR11 statistics, findings and charts · FR12 sample-data reset.
-All 12 are implemented and run in the demo (well above the 50 % rule).
+The numbers are the same as in the SRS:
+FR-01 add customer · FR-02 search customers · FR-03 register job with
+validation · FR-04 automatic technician assignment · FR-05 ready-date
+estimate · FR-06 workflow-controlled status updates with history · FR-07 parts,
+labour, discount entry · FR-08 bill and invoice with GST · FR-09 workload and
+work queue by priority score · FR-10 CSV import with cleaning and a rejection
+report · FR-11 CSV export · FR-12 statistics and findings · FR-13 four charts ·
+FR-14 graphical window and text menu · FR-15 error handling.
+All 15 are implemented and run in the demo (well above the 50 % rule).
 There is no login, which the rules exclude from counting anyway.
 
 **Limitations to mention honestly:** single user (no login, no network);
 one shop; parts stock is not tracked; Sunday is the only holiday; currency
 rounding to 2 decimals; sample data is synthetic.
 
-**Future scope:** parts inventory with low-stock alerts, SMS/e-mail when a
-job is Ready, a GUI (Tkinter) or web front end, multiple branches, payment
-records.
+**Future scope:** staff login with roles, parts inventory with low-stock
+alerts, SMS/WhatsApp when a job is Ready, payment records, a web or mobile
+version for several branches, seasonal forecasting.
 
 ---
 
@@ -321,7 +331,9 @@ Be ready to do these live:
 
 1. **Change a parameter:** edit `GST_RATE` to `0.12`, run `py main.py --demo`,
    and show that the grand total changes from 8305.26. Then change it back.
-   (In the window: change it, reopen `py gui.py`, open any invoice.)
+   (In the window: change it, reopen `py gui.py`, open the invoice of an open
+   job. A finished job also shows the amount already billed, and the revenue
+   stays the same.)
 2. **Enter invalid input:** in the window, **+ New job** with phone `12345`
    (or menu option 3) and show the message.
 3. **Break the workflow:** in the text menu, option 6 on a Received job,
@@ -360,7 +372,7 @@ Likely questions:
 | 9 | Runnable package | this folder |
 | 10 | Outputs | `output/` (charts, invoice, CSVs); GUI screenshots in `docs/screenshots/`; take your own console screenshots too |
 | 11 | Setup instructions | `README.md` |
-| 13 | Test plan `.xlsx` | `docs/ERSMS_Test_Plan.xlsx` (27 cases, actual results) |
+| 13 | Test plan `.xlsx` | `docs/Test_Plan.xlsx` (20 cases, actual results) |
 | 1, 2, 5, 14, 15 | SRS, pseudocode, data design, report, slides (PDFs) | **you write these** (see below) |
 | 12 | GitHub link `.txt` | create the repository, put the link in `ERSMS.txt` |
 | — | ER diagram (database project) | draw from section 4 (draw.io or similar) |

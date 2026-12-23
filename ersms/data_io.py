@@ -122,6 +122,8 @@ def read_and_clean_jobs(csv_path, today):
     with open(csv_path, newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         header = [h.strip() for h in (reader.fieldnames or [])]
+        if "phone" not in header:          # files made by export_jobs()
+            header = ["phone" if h == "customer_phone" else h for h in header]
         missing = [c for c in ("customer_name", "phone", "device_type", "issue",
                                "received_date") if c not in header]
         if missing:
@@ -157,16 +159,21 @@ def write_rejected(rejected, path):
         writer.writerows(rejected)
 
 
-def export_jobs(jobs, path):
-    """Write job rows (from database.list_jobs) to a CSV file."""
+def export_jobs(jobs, path, parts_totals=None):
+    """Write job rows (from database.list_jobs) to a CSV file.
+    parts_totals = {job_id: parts cost} from database.all_parts_totals().
+    The file can be imported again; each job's parts come back as one line."""
+    parts_totals = parts_totals or {}
     columns = ("job_ref", "customer_name", "customer_phone", "device_type",
                "brand", "model", "issue", "priority", "status", "technician_name",
                "received_date", "expected_date", "delivered_date",
-               "labour_hours", "total_amount")
+               "labour_hours", "total_amount",
+               "under_warranty", "discount_percent", "technician_id")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(columns)
+        writer.writerow(columns + ("parts_cost",))
         for job in jobs:
-            writer.writerow([job[c] if job[c] is not None else "" for c in columns])
+            writer.writerow([job[c] if job[c] is not None else "" for c in columns]
+                            + [parts_totals.get(job["job_id"], 0)])
     return len(jobs)

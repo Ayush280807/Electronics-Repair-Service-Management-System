@@ -124,9 +124,19 @@ def open_job_counts(conn):
 # ---------------------------------------------------------------------------
 # Repair jobs
 # ---------------------------------------------------------------------------
+def _free_job_ref(conn, number):
+    """JOB + 4-digit number. If an imported job already uses that reference,
+    the next free number is taken."""
+    while conn.execute("SELECT 1 FROM repair_jobs WHERE job_ref = ?",
+                       (f"JOB{number:04d}",)).fetchone():
+        number += 1
+    return f"JOB{number:04d}"
+
+
 def add_job(conn, job):
     """Insert a job (a dictionary) and return its job_id.
-    If job_ref is not given, it becomes JOB + 4-digit id, e.g. JOB0012."""
+    If job_ref is not given, it becomes JOB + 4-digit id, e.g. JOB0012
+    (or the next free number)."""
     columns = ("job_ref", "customer_id", "technician_id", "device_type",
                "brand", "model", "issue", "priority", "under_warranty",
                "status", "received_date", "expected_date", "delivered_date",
@@ -140,16 +150,16 @@ def add_job(conn, job):
         cur = conn.execute(
             f"INSERT INTO repair_jobs ({', '.join(columns)}) "
             f"VALUES ({', '.join('?' for _ in columns)})", values)
+        job_id = cur.lastrowid
+        if not job.get("job_ref"):
+            conn.execute("UPDATE repair_jobs SET job_ref = ? WHERE job_id = ?",
+                         (_free_job_ref(conn, job_id), job_id))
+        conn.execute("INSERT INTO status_history (job_id, old_status, new_status, "
+                     "changed_on) VALUES (?, NULL, ?, ?)",
+                     (job_id, values[9], job["received_date"]))
     except sqlite3.IntegrityError as err:
         conn.rollback()                 # end the failed transaction (releases the lock)
         raise ValueError(f"Job could not be saved: {err}") from None
-    job_id = cur.lastrowid
-    if not job.get("job_ref"):
-        conn.execute("UPDATE repair_jobs SET job_ref = ? WHERE job_id = ?",
-                     (f"JOB{job_id:04d}", job_id))
-    conn.execute("INSERT INTO status_history (job_id, old_status, new_status, "
-                 "changed_on) VALUES (?, NULL, ?, ?)",
-                 (job_id, values[9], job["received_date"]))
     conn.commit()
     return job_id
 
